@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coding Test - Username & Password Maker by Ahmed Mohamed Alshaarawy</title>
+  <script>
+    var adjectives = ["happy", "brave", "bright", "calm", "elegant", "funny", "gentle", "kind", "quick", "strong"];
+    var nouns = ["cat", "river", "mountain", "car", "tree", "house", "book", "computer", "city", "flower" ];
+    var symbols = ["!", "@", "#", "$", "%", "^", "&", "*", "(", ")"];
+
+    var newUsername;
+    var newPassword;
+
+    function generate(option) {
+      if (option === 1) {
+        const randomAdjective = adjectives[Math.floor(Math.random() * adjectives.length)];
+        const randomNoun = nouns[Math.floor(Math.random() * nouns.length)];
+        newUsername = randomAdjective + randomNoun;
+        document.getElementById("output").innerText = "New Username: " + newUsername;
+        console.log("New username generated:", newUsername);
+      } else if (option === 2) {
+        const randomAdjective = adjectives[Math.floor(Math.random() * adjectives.length)];
+        const randomSymbol = symbols[Math.floor(Math.random() * symbols.length)];
+        const randomNumber = Math.floor(Math.random() * 100);
+        newPassword = randomAdjective + randomSymbol + randomNumber;
+        document.getElementById("output").innerText = "New Password: " + newPassword;
+        console.log("New password generated:", newPassword);
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      text-align: center;
+      padding: 50px;
+    }
+    button  {
+      margin: 10px;
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .output {
+      margin-top: 20px;
+      font-size: 18px;
+      color: #333;
+    }
+    .footer {
+      margin-top: 40px;
+      font-size: 14px;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <h1>Coding Test - Username & Password Maker</h1>
+  <button onclick="generate(1)">Generate Username</button>
+  <button onclick="generate(2)">Generate Password</button>
+  <div class="output" id="output"></div>
+  <div class="footer">Created by Ahmed Mohamed Alshaarawy</div>
+</body>
+</html>
